@@ -45,6 +45,54 @@ Protocolo de **simulação aninhada** (`30` sementes espaciais × `10` repetiç�
 ├── visualizacao.py            # Geração das figuras PNG em alta resolução (300 DPI)
 ├── main.py                    # Execução dos experimentos aninhados e resumo no terminal
 ├── imagens/                   # Figuras geradas pela simulação (cenários, curvas e sensibilidade)
+├── artigos_jaguar/            # Referências bibliográficas utilizadas na fundamentação
 ├── Artigo_AC_Oncas.pdf        # Artigo completo em formato científico
 ├── prompts.pdf                # Registro integral dos prompts de IA utilizados no projeto
 └── README.md                  # Documentação do repositório
+```
+
+---
+
+## 🚀 Como Executar
+
+### 1. Clone o repositório
+```bash
+git clone https://github.com/allanjfarias/automatos_celulares_oncas.git
+cd automatos_celulares_oncas
+```
+
+### 2. Crie e ative um ambiente virtual (opcional, mas recomendado)
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Instale as dependências
+```bash
+pip install numpy matplotlib
+```
+
+### 4. Execute a simulação
+```bash
+python3 main.py
+```
+
+O script exibirá a tabela resumo no terminal e salvará as figuras em alta resolução (`300 DPI`) na pasta `imagens/`.
+
+---
+
+## 📚 Referências Principais
+
+- **Schiff, J. L. (2008).** *Cellular Automata: A Discrete View of the World*. John Wiley & Sons.
+- **Silveira, L. et al. (2026).** Functional connectivity of jaguars across the Araguaia Biodiversity Corridor reveals spatial heterogeneity and restoration priorities. *Research Square* (preprint).
+- **Finnegan, S. P. et al. (2021).** Reserve size, dispersal and population viability in wide ranging carnivores: the case of jaguars in Emas National Park, Brazil. *Animal Conservation*, 24, 3–14.
+- **Palmeira, F. B. L. et al. (2024).** Jaguar habitat use and behavior in agricultural land. *SSRN* 4841901.
+- **da Silva, L. G. et al. (2026).** Collaborative monitoring networks refine jaguar habitat suitability and reveal conservation gaps in the Brazilian Cerrado. *Biological Conservation*, 322, 112051.
+- **Fischer, W. A. et al. (2003).** Human transportation network as ecological barrier for wildlife on Brazilian Pantanal-Cerrado corridors. *ICOET Proceedings*, 182–194.
+
+---
+
+## 👤 Autor
+
+**Állan José Farias Ferreira**  
+GitHub: [@allanjfarias](https://github.com/allanjfarias)
