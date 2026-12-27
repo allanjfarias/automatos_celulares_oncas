@@ -74,12 +74,6 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-**Windows (Prompt de Comando / CMD):**
-```cmd
-python -m venv venv
-venv\Scripts\activate.bat
-```
-
 ### 3. Instale as dependências
 ```bash
 pip install numpy matplotlib
