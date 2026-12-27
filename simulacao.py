@@ -1,4 +1,7 @@
 import numpy as np
+from paisagem import criar_paisagem
+from concurrent.futures import ProcessPoolExecutor
+
 from config import (
     GRID_SIZE,
     SEED,
@@ -90,6 +93,7 @@ def simular_viabilidade(
     desvio_crescimento=0.14,
     capacidade_suporte=60,
     rng=None,
+    retornar_trajetorias=False,
 ):
     """Projeta a população média e o risco de extinção em 50 anos."""
     if rng is None:
@@ -115,4 +119,75 @@ def simular_viabilidade(
         if pop < 2:
             extincoes += 1
 
+    if retornar_trajetorias:
+        return extincoes / repeticoes, trajetorias_pop.mean(axis=0), trajetorias_pop
     return extincoes / repeticoes, trajetorias_pop.mean(axis=0)
+
+
+def _executar_uma_seed(args):
+    """Função auxiliar (nível superior) para rodar 1 semente em processo paralelo."""
+    tipo_cenario, fator_perm_agro, n_oncas, largura_corredor, reps_por_seed, seed_i, guardar_mapa = args
+    rng_i = np.random.default_rng(seed_i)
+
+    grid = criar_paisagem(tipo_cenario, largura_corredor=largura_corredor, rng=rng_i)
+    theta, mort, trajs = simular_dispersao(
+        grid, n_oncas=n_oncas, fator_perm_agro=fator_perm_agro, rng=rng_i
+    )
+    _, _, traj_pop = simular_viabilidade(
+        theta,
+        repeticoes=reps_por_seed,
+        rng=rng_i,
+        retornar_trajetorias=True,
+    )
+
+    return (
+        theta,
+        mort,
+        traj_pop,
+        grid if guardar_mapa else None,
+        trajs if guardar_mapa else None,
+    )
+
+
+def rodar_cenario_aninhado(
+    tipo_cenario,
+    fator_perm_agro=5.0,
+    n_oncas=250,
+    largura_corredor=6,
+    n_seeds=30,
+    reps_por_seed=10,
+    seed_base=SEED,
+):
+    """Executa simulação espacial em paralelo com múltiplas sementes e demografia aninhada."""
+    tarefas = [
+        (tipo_cenario, fator_perm_agro, n_oncas, largura_corredor, reps_por_seed, seed_base + i, i == 0)
+        for i in range(n_seeds)
+    ]
+
+    with ProcessPoolExecutor() as executor:
+        resultados = list(executor.map(_executar_uma_seed, tarefas))
+
+    thetas = [r[0] for r in resultados]
+    mortalidades = [r[1] for r in resultados]
+    todas_trajetorias = np.vstack([r[2] for r in resultados])
+    grid_rep = resultados[0][3]
+    trajs_rep = resultados[0][4]
+
+    pop_final = todas_trajetorias[:, -1]
+    risco_ext = float(np.mean(pop_final < 2))
+    dp_pop = todas_trajetorias.std(axis=0)
+    n_total = todas_trajetorias.shape[0]
+
+    return {
+        "grid": grid_rep,
+        "trajs": trajs_rep,
+        "taxa_con": float(np.mean(thetas)),
+        "taxa_con_dp": float(np.std(thetas)),
+        "taxa_mort": float(np.mean(mortalidades)),
+        "taxa_mort_dp": float(np.std(mortalidades)),
+        "risco_ext": risco_ext,
+        "media_pop": todas_trajetorias.mean(axis=0),
+        "dp_pop": dp_pop,
+        "ic95_pop": 1.96 * dp_pop / np.sqrt(n_total),
+        "pop_final_dp": float(np.std(pop_final)),
+    }

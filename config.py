@@ -1,7 +1,9 @@
 import numpy as np
 
 GRID_SIZE = 100          # Grade 100 x 100 (~100 km x 100 km, cada célula ~ 1 km²)
-SEED = 42
+SEED = 42     
+N_SEEDS_ESPACIAIS = 30   
+N_REPS_DEMO_POR_SEED = 10  
 
 # Estados de uso do solo (Silveira et al., 2026 )
 HABITAT_NATIVO = 0       # Floresta/Savana/UC (Resistência = 1)
