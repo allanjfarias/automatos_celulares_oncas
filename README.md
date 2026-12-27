@@ -45,7 +45,6 @@ Protocolo de **simulação aninhada** (`30` sementes espaciais × `10` repetiç�
 ├── visualizacao.py            # Geração das figuras PNG em alta resolução (300 DPI)
 ├── main.py                    # Execução dos experimentos aninhados e resumo no terminal
 ├── imagens/                   # Figuras geradas pela simulação (cenários, curvas e sensibilidade)
-├── artigos_jaguar/            # Referências bibliográficas utilizadas na fundamentação
 ├── Artigo_AC_Oncas.pdf        # Artigo completo em formato científico
 ├── prompts.pdf                # Registro integral dos prompts de IA utilizados no projeto
 └── README.md                  # Documentação do repositório
@@ -57,14 +56,28 @@ Protocolo de **simulação aninhada** (`30` sementes espaciais × `10` repetiç�
 
 ### 1. Clone o repositório
 ```bash
-git clone https://github.com/allanjfarias/automatos_celulares_oncas.git
+git clone [https://github.com/allanjfarias/automatos_celulares_oncas.git](https://github.com/allanjfarias/automatos_celulares_oncas.git)
 cd automatos_celulares_oncas
 ```
 
 ### 2. Crie e ative um ambiente virtual (opcional, mas recomendado)
+
+**Linux / macOS:**
 ```bash
 python3 -m venv venv
 source venv/bin/activate
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+**Windows (Prompt de Comando / CMD):**
+```cmd
+python -m venv venv
+venv\Scripts\activate.bat
 ```
 
 ### 3. Instale as dependências
@@ -73,13 +86,18 @@ pip install numpy matplotlib
 ```
 
 ### 4. Execute a simulação
+
+**Linux / macOS:**
 ```bash
 python3 main.py
 ```
 
-O script exibirá a tabela resumo no terminal e salvará as figuras em alta resolução (`300 DPI`) na pasta `imagens/`.
+**Windows:**
+```powershell
+python main.py
+```
 
----
+O script exibirá a tabela resumo no terminal e salvará as figuras em alta resolução (`300 DPI`) na pasta `imagens/`.
 
 ## 📚 Referências Principais
 
